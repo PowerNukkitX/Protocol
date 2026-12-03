@@ -23,7 +23,7 @@ public class ChatSerializer_v2259 implements BedrockPacketSerializer<ChatPacket>
     @Override
     public void deserialize(ByteBuf buffer, BedrockCodecHelper helper, ChatPacket packet) {
         packet.setSignedChat(this.readSignedChat(buffer, helper));
-        packet.setRoomId(helper.readOptional(buffer, null, helper::readString));
+        packet.setRoomId(helper.readOptional(buffer, null, buf -> helper.readStringMaxLen(buf, 128)));
         packet.setFormatting(helper.readOptional(buffer, null, this::readFormatting));
     }
 
@@ -39,13 +39,13 @@ public class ChatSerializer_v2259 implements BedrockPacketSerializer<ChatPacket>
 
     protected SignedChat readSignedChat(ByteBuf buffer, BedrockCodecHelper helper) {
         final SignedChat chat = new SignedChat();
-        chat.setKeyId(helper.readString(buffer));
-        chat.setSenderId(helper.readString(buffer));
-        chat.setMessageId(helper.readString(buffer));
-        chat.setScanText(helper.readString(buffer));
-        chat.setRedactedText(helper.readString(buffer));
-        chat.setAuthorName(helper.readString(buffer));
-        chat.setSignature(helper.readString(buffer));
+        chat.setKeyId(helper.readStringMaxLen(buffer, 128));
+        chat.setSenderId(helper.readStringMaxLen(buffer, 64));
+        chat.setMessageId(helper.readStringMaxLen(buffer, 64));
+        chat.setScanText(helper.readStringMaxLen(buffer, 512));
+        chat.setRedactedText(helper.readStringMaxLen(buffer, 512));
+        chat.setAuthorName(helper.readStringMaxLen(buffer, 192));
+        chat.setSignature(helper.readStringMaxLen(buffer, 256));
         return chat;
     }
 
@@ -58,10 +58,10 @@ public class ChatSerializer_v2259 implements BedrockPacketSerializer<ChatPacket>
 
     protected ChatFormatting readFormatting(ByteBuf buffer, BedrockCodecHelper helper) {
         final ChatFormatting formatting = new ChatFormatting();
-        formatting.setNamePrefix(helper.readOptional(buffer, null, helper::readString));
-        formatting.setNamePostfix(helper.readOptional(buffer, null, helper::readString));
-        formatting.setMessagePrefix(helper.readOptional(buffer, null, helper::readString));
-        formatting.setMessagePostfix(helper.readOptional(buffer, null, helper::readString));
+        formatting.setNamePrefix(helper.readOptional(buffer, null, buf -> helper.readStringMaxLen(buf, 64)));
+        formatting.setNamePostfix(helper.readOptional(buffer, null, buf -> helper.readStringMaxLen(buf, 64)));
+        formatting.setMessagePrefix(helper.readOptional(buffer, null, buf -> helper.readStringMaxLen(buf, 64)));
+        formatting.setMessagePostfix(helper.readOptional(buffer, null, buf -> helper.readStringMaxLen(buf, 64)));
         return formatting;
     }
 }

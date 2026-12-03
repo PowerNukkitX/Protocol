@@ -61,7 +61,7 @@ public class BedrockCodecHelper_v2259 extends BedrockCodecHelper_v2225 {
     @Override
     public DataStoreUpdate readDataStoreUpdate(ByteBuf buffer) {
         final DataStoreUpdate update = new DataStoreUpdate();
-        update.setVariableName(this.readStringMaxLen(buffer, 1000));
+        update.setVariableName(this.readStringMaxLen(buffer, 2000));
         update.setType(DataStorePropertyType.from(VarInts.readUnsignedInt(buffer)));
         switch (update.getType()) {
             case DOUBLE:

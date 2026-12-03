@@ -27,12 +27,12 @@ public class StartGameSerializer_v2259 extends StartGameSerializer_v2225 {
     }
 
     protected void writeManagedChatConfiguration(ByteBuf buffer, BedrockCodecHelper helper, ManagedChatConfiguration configuration) {
-        helper.writeOptionalNull(buffer, configuration.getEnabled(), ByteBuf::writeBoolean);
+        buffer.writeBoolean(Boolean.TRUE.equals(configuration.getEnabled()));
     }
 
     protected ManagedChatConfiguration readManagedChatConfiguration(ByteBuf buffer, BedrockCodecHelper helper) {
         final ManagedChatConfiguration configuration = new ManagedChatConfiguration();
-        configuration.setEnabled(helper.readOptional(buffer, null, ByteBuf::readBoolean));
+        configuration.setEnabled(buffer.readBoolean());
         return configuration;
     }
 }

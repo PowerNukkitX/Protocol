@@ -199,5 +199,6 @@ public enum ActorFlags {
     /**
      * @since v2168
      */
-    NOT_PICKABLE_FROM_INSIDE
+    NOT_PICKABLE_FROM_INSIDE,
+    HIDE_ARMOR
 }

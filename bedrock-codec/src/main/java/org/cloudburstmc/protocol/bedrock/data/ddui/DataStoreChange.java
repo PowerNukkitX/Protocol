@@ -20,6 +20,8 @@ public class DataStoreChange extends DataStoreChangeInfo {
     private String variableName;
     private int updateCount;
     private DynamicValue theNewPropertyValue;
+    private DataStorePropertyType type;
+    private Object newValue;
 
     @Override
     public Type getChangeType() {

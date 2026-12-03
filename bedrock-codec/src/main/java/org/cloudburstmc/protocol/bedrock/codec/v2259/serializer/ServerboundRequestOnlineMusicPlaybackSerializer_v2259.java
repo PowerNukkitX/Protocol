@@ -20,6 +20,6 @@ public class ServerboundRequestOnlineMusicPlaybackSerializer_v2259 implements Be
     @Override
     public void deserialize(ByteBuf buffer, BedrockCodecHelper helper, ServerboundRequestOnlineMusicPlaybackPacket packet) {
         packet.setRequestId(buffer.readIntLE());
-        packet.setSoundEventName(helper.readString(buffer));
+        packet.setSoundEventName(helper.readStringMaxLen(buffer, 256));
     }
 }

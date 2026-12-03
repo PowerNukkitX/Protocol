@@ -26,6 +26,7 @@ import org.cloudburstmc.protocol.bedrock.codec.v2259.serializer.VirtualContainer
 import org.cloudburstmc.protocol.bedrock.data.PacketRecipient;
 import org.cloudburstmc.protocol.bedrock.data.SoundEvent;
 import org.cloudburstmc.protocol.bedrock.data.actor.ActorDataTypes;
+import org.cloudburstmc.protocol.bedrock.data.actor.ActorFlags;
 import org.cloudburstmc.protocol.bedrock.data.inventory.ContainerEnumName;
 import org.cloudburstmc.protocol.bedrock.data.inventory.itemstack.request.action.ItemStackRequestActionType;
 import org.cloudburstmc.protocol.bedrock.packet.AddVolumeEntityPacket;
@@ -50,6 +51,7 @@ import org.cloudburstmc.protocol.bedrock.packet.TextPacket;
 import org.cloudburstmc.protocol.bedrock.packet.TransferPacket;
 import org.cloudburstmc.protocol.bedrock.packet.VirtualContainerClosePacket;
 import org.cloudburstmc.protocol.bedrock.packet.VirtualContainerOpenPacket;
+import org.cloudburstmc.protocol.bedrock.transformer.FlagTransformer;
 import org.cloudburstmc.protocol.bedrock.transformer.TypeMapTransformer;
 import org.cloudburstmc.protocol.common.util.TypeMap;
 
@@ -80,7 +82,13 @@ public class Bedrock_v2259 extends Bedrock_v2225 {
             .insert(620, SoundEvent.UNDEFINED)
             .build();
 
+    protected static final TypeMap<ActorFlags> ACTOR_FLAGS = Bedrock_v2225.ACTOR_FLAGS.toBuilder()
+            .insert(131, ActorFlags.HIDE_ARMOR)
+            .build();
+
     protected static final ActorDataTypeMap ACTOR_DATA = Bedrock_v2225.ACTOR_DATA.toBuilder()
+            .update(ActorDataTypes.FLAGS, new FlagTransformer(ACTOR_FLAGS, 0))
+            .update(ActorDataTypes.FLAGS_2, new FlagTransformer(ACTOR_FLAGS, 1))
             .update(ActorDataTypes.HEARTBEAT_SOUND_EVENT, new TypeMapTransformer<>(SOUND_EVENTS))
             .build();
 

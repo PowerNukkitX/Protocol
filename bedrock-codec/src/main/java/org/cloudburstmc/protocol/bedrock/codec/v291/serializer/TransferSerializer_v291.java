@@ -21,6 +21,6 @@ public class TransferSerializer_v291 implements BedrockPacketSerializer<Transfer
     @Override
     public void deserialize(ByteBuf buffer, BedrockCodecHelper helper, TransferPacket packet) {
         packet.setServerAddress(helper.readString(buffer));
-        packet.setServerPort(buffer.readShortLE());
+        packet.setServerPort(buffer.readUnsignedShortLE());
     }
 }

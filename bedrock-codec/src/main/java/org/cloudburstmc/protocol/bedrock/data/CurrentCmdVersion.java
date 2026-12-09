@@ -57,6 +57,8 @@ public enum CurrentCmdVersion {
     LOCATE_STRUCTURE_OUTPUT("LocateStructureOutput"),
     POST_BLOCK_FLATTENING("PostBlockFlattening"),
     TEST_FOR_BLOCK_COMMAND_DOES_NOT_IGNORE_BLOCK_STATE("TestForBlockCommandDoesNotIgnoreBlockState"),
+    GAME_TEST_RUN_SET_MULTI_TAG("GameTestRunSetMultiTag"),
+    SAME_ACTOR_BLOCK_REPLACEMENT_RETAINS_ITEMS_FIX("SameActorBlockReplacementRetainsItemsFix"),
     COUNT("Count"),
     LATEST("Latest");
 

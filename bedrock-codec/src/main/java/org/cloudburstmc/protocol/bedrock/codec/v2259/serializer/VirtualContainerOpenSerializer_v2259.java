@@ -21,7 +21,7 @@ public class VirtualContainerOpenSerializer_v2259 implements BedrockPacketSerial
         buffer.writeByte(packet.getWindowId());
         VarInts.writeUnsignedLong(buffer, packet.getSessionId());
         helper.writeString(buffer, packet.getTitle());
-        helper.writeArray(buffer, packet.getSlots(), helper::writeNetItem);
+        helper.writeArray(buffer, packet.getSlots(), helper::writeNetworkItemStackDescriptor);
     }
 
     @Override
@@ -30,7 +30,7 @@ public class VirtualContainerOpenSerializer_v2259 implements BedrockPacketSerial
         packet.setSessionId(VarInts.readUnsignedLong(buffer));
         Preconditions.checkArgument(packet.getSessionId() != 0, "Virtual container session ID must be nonzero");
         packet.setTitle(helper.readStringMaxLen(buffer, MAX_TITLE_LENGTH));
-        helper.readArray(buffer, packet.getSlots(), helper::readNetItem, MAX_SLOTS);
+        helper.readArray(buffer, packet.getSlots(), helper::readNetworkItemStackDescriptor, MAX_SLOTS);
         Preconditions.checkArgument(!packet.getSlots().isEmpty(), "Virtual container needs at least one slot");
     }
 }

@@ -9,12 +9,6 @@ import org.cloudburstmc.protocol.bedrock.data.PacketCompressionAlgorithm;
 import org.cloudburstmc.protocol.bedrock.data.SctpRecoveryProfile;
 import org.cloudburstmc.protocol.bedrock.packet.NetworkSettingsPacket;
 
-/**
- * Serializer for {@link NetworkSettingsPacket} on v2272, mapping Zstd to wire ID 2 and None to 0xFFFF.
- *
- * @author xRookieFight
- * @since 3.0.0.Beta8-SNAPSHOT
- */
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
 public class NetworkSettingsSerializer_v2272 extends NetworkSettingsSerializer_v2259 {
     public static final NetworkSettingsSerializer_v2272 INSTANCE = new NetworkSettingsSerializer_v2272();

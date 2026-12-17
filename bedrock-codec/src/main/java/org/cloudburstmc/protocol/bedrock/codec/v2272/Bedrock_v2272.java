@@ -19,12 +19,6 @@ import org.cloudburstmc.protocol.bedrock.packet.MotionPredictionHintsPacket;
 import org.cloudburstmc.protocol.bedrock.packet.NetworkSettingsPacket;
 import org.cloudburstmc.protocol.bedrock.packet.StartGamePacket;
 
-/**
- * Bedrock protocol codec for Minecraft Bedrock Edition 1.27.0 (protocol version 2272).
- *
- * @author xRookieFight
- * @since 3.0.0.Beta8-SNAPSHOT
- */
 public class Bedrock_v2272 extends Bedrock_v2259 {
 
     public static final BedrockCodec CODEC = Bedrock_v2259.CODEC.toBuilder()

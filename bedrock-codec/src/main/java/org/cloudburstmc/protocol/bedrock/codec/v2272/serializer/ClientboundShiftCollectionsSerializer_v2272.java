@@ -8,12 +8,6 @@ import org.cloudburstmc.protocol.bedrock.codec.BedrockPacketSerializer;
 import org.cloudburstmc.protocol.bedrock.data.payload.ShiftCollection;
 import org.cloudburstmc.protocol.bedrock.packet.ClientboundShiftCollectionsPacket;
 
-/**
- * Serializer for {@link ClientboundShiftCollectionsPacket} on v2272.
- *
- * @author xRookieFight
- * @since 3.0.0.Beta8-SNAPSHOT
- */
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
 public class ClientboundShiftCollectionsSerializer_v2272 implements BedrockPacketSerializer<ClientboundShiftCollectionsPacket> {
     public static final ClientboundShiftCollectionsSerializer_v2272 INSTANCE = new ClientboundShiftCollectionsSerializer_v2272();

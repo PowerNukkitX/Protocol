@@ -7,12 +7,6 @@ import lombok.NoArgsConstructor;
 
 import java.util.List;
 
-/**
- * Defines a texture shift collection and its allowed step names.
- *
- * @author xRookieFight
- * @since 3.0.0.Beta8-SNAPSHOT
- */
 @Data
 @NoArgsConstructor
 @AllArgsConstructor

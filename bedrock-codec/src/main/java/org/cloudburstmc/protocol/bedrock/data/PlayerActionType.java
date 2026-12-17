@@ -97,9 +97,6 @@ public enum PlayerActionType {
      */
     INTERNAL_UPDATE;
 
-    /**
-     * @since v2272
-     */
     public static final PlayerActionType UPDATED_ENCHANTING_SEED = DEPRECATED_UPDATED_ENCHANTING_SEED;
 
     /**

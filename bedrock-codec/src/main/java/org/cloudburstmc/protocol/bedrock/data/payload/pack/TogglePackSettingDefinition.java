@@ -4,12 +4,6 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
-/**
- * Boolean toggle entry in a remote pack settings definition list.
- *
- * @author xRookieFight
- * @since 3.0.0.Beta8-SNAPSHOT
- */
 @Data
 @NoArgsConstructor
 @AllArgsConstructor

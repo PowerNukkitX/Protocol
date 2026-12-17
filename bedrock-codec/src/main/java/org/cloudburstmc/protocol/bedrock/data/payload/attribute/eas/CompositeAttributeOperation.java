@@ -5,12 +5,6 @@ import lombok.RequiredArgsConstructor;
 
 import java.util.Locale;
 
-/**
- * Blending operation for composite environment attributes such as lighting and atmosphere.
- *
- * @author xRookieFight
- * @since 3.0.0.Beta8-SNAPSHOT
- */
 @Getter
 @RequiredArgsConstructor
 public enum CompositeAttributeOperation {

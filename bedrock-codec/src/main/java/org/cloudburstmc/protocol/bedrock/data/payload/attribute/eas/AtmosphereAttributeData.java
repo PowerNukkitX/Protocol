@@ -2,12 +2,6 @@ package org.cloudburstmc.protocol.bedrock.data.payload.attribute.eas;
 
 import lombok.Data;
 
-/**
- * Atmosphere environment attribute payload containing optional sky and scattering parameters and blend operation.
- *
- * @author xRookieFight
- * @since 3.0.0.Beta8-SNAPSHOT
- */
 @Data
 public class AtmosphereAttributeData implements EASAttributeData {
 

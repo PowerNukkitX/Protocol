@@ -8,12 +8,6 @@ import lombok.NoArgsConstructor;
 import java.util.List;
 import java.util.UUID;
 
-/**
- * Describes a server pack with configurable settings in the remote pack settings catalog.
- *
- * @author xRookieFight
- * @since 3.0.0.Beta8-SNAPSHOT
- */
 @Data
 @NoArgsConstructor
 @AllArgsConstructor

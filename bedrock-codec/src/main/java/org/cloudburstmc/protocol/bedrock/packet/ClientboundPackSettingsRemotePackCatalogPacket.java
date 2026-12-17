@@ -9,12 +9,6 @@ import org.cloudburstmc.protocol.common.PacketSignal;
 
 import java.util.List;
 
-/**
- * Sent from the server to provide the catalog of server packs and their configurable settings.
- *
- * @author xRookieFight
- * @since 3.0.0.Beta8-SNAPSHOT
- */
 @Data
 @EqualsAndHashCode(doNotUseGetters = true)
 @ToString(doNotUseGetters = true)

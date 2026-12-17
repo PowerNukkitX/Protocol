@@ -2,12 +2,6 @@ package org.cloudburstmc.protocol.bedrock.data.payload.attribute.eas;
 
 import lombok.Data;
 
-/**
- * Lighting environment attribute payload containing optional lighting parameters and blend operation.
- *
- * @author xRookieFight
- * @since 3.0.0.Beta8-SNAPSHOT
- */
 @Data
 public class LightingAttributeData implements EASAttributeData {
 

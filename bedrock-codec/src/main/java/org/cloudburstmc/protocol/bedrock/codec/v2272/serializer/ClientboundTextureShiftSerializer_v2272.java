@@ -8,12 +8,6 @@ import org.cloudburstmc.protocol.bedrock.codec.v924.serializer.ClientboundTextur
 import org.cloudburstmc.protocol.bedrock.packet.ClientboundTextureShiftPacket;
 import org.cloudburstmc.protocol.common.util.VarInts;
 
-/**
- * Serializer for {@link ClientboundTextureShiftPacket} on v2272, without the step list field.
- *
- * @author xRookieFight
- * @since 3.0.0.Beta8-SNAPSHOT
- */
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
 public class ClientboundTextureShiftSerializer_v2272 extends ClientboundTextureShiftSerializer_v924 {
     public static final ClientboundTextureShiftSerializer_v2272 INSTANCE = new ClientboundTextureShiftSerializer_v2272();

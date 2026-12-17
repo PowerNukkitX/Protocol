@@ -7,12 +7,6 @@ import lombok.NoArgsConstructor;
 
 import java.util.List;
 
-/**
- * Multi select dropdown entry in a remote pack settings definition list.
- *
- * @author xRookieFight
- * @since 3.0.0.Beta8-SNAPSHOT
- */
 @Data
 @NoArgsConstructor
 @AllArgsConstructor

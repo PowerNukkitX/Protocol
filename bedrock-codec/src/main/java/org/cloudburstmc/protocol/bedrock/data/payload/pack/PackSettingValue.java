@@ -5,12 +5,6 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 import org.cloudburstmc.protocol.bedrock.packet.ServerboundPackSettingChangePacket;
 
-/**
- * Current value for a single remote pack setting.
- *
- * @author xRookieFight
- * @since 3.0.0.Beta8-SNAPSHOT
- */
 @Data
 @NoArgsConstructor
 @AllArgsConstructor

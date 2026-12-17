@@ -17,13 +17,6 @@ import org.cloudburstmc.protocol.common.util.VarInts;
 
 import java.util.Locale;
 
-/**
- * Serializer for {@link org.cloudburstmc.protocol.bedrock.packet.ClientboundAttributeLayerSyncPacket} on v2272,
- * adding string, lighting, and atmosphere environment attribute variants.
- *
- * @author xRookieFight
- * @since 3.0.0.Beta8-SNAPSHOT
- */
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
 public class ClientboundAttributeLayerSyncSerializer_v2272 extends ClientboundAttributeLayerSyncSerializer_v2207 {
     public static final ClientboundAttributeLayerSyncSerializer_v2272 INSTANCE = new ClientboundAttributeLayerSyncSerializer_v2272();

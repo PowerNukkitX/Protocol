@@ -7,12 +7,6 @@ import org.cloudburstmc.protocol.bedrock.codec.BedrockCodecHelper;
 import org.cloudburstmc.protocol.bedrock.codec.v2259.serializer.ClientboundPlayAudioContentSerializer_v2259;
 import org.cloudburstmc.protocol.bedrock.packet.ClientboundPlayAudioContentPacket;
 
-/**
- * Serializer for {@link ClientboundPlayAudioContentPacket} on v2272, adding trailing fade out seconds.
- *
- * @author xRookieFight
- * @since 3.0.0.Beta8-SNAPSHOT
- */
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
 public class ClientboundPlayAudioContentSerializer_v2272 extends ClientboundPlayAudioContentSerializer_v2259 {
     public static final ClientboundPlayAudioContentSerializer_v2272 INSTANCE = new ClientboundPlayAudioContentSerializer_v2272();

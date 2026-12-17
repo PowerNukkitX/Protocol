@@ -1,11 +1,5 @@
 package org.cloudburstmc.protocol.bedrock.data.payload.pack;
 
-/**
- * Discriminator for remote pack setting definition entries.
- *
- * @author xRookieFight
- * @since 3.0.0.Beta8-SNAPSHOT
- */
 public enum PackSettingDefinitionType {
 
     LABEL,

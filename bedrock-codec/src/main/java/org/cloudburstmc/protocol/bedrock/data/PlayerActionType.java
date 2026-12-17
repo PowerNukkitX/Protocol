@@ -98,6 +98,11 @@ public enum PlayerActionType {
     INTERNAL_UPDATE;
 
     /**
+     * @since v2272
+     */
+    public static final PlayerActionType UPDATED_ENCHANTING_SEED = DEPRECATED_UPDATED_ENCHANTING_SEED;
+
+    /**
      * hmm, v2259 reuses id 38 for the offhand swap, so this just points at the same constant
      *
      * @since v2259

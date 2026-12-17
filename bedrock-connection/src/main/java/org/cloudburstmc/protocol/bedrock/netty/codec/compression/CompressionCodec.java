@@ -92,6 +92,8 @@ public class CompressionCodec extends MessageToMessageCodec<BedrockBatchWrapper,
             return 0x00;
         } else if (algorithm.equals(PacketCompressionAlgorithm.SNAPPY)) {
             return 0x01;
+        } else if (algorithm.equals(PacketCompressionAlgorithm.ZSTD)) {
+            return 0x02;
         }
 
         byte header = this.getCompressionHeader0(algorithm);
@@ -107,6 +109,8 @@ public class CompressionCodec extends MessageToMessageCodec<BedrockBatchWrapper,
                 return PacketCompressionAlgorithm.ZLIB;
             case 0x01:
                 return PacketCompressionAlgorithm.SNAPPY;
+            case 0x02:
+                return PacketCompressionAlgorithm.ZSTD;
             case (byte) 0xff:
                 return PacketCompressionAlgorithm.NONE;
         }

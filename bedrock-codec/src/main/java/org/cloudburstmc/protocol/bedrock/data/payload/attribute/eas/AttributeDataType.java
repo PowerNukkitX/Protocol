@@ -11,7 +11,15 @@ public enum AttributeDataType {
     /**
      * @since v2259
      */
-    STRING;
+    STRING,
+    /**
+     * @since v2272
+     */
+    LIGHTING,
+    /**
+     * @since v2272
+     */
+    ATMOSPHERE;
 
     private static final AttributeDataType[] VALUES = values();
 

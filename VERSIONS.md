@@ -72,3 +72,4 @@ This library supports multiple versions of the Bedrock protocol. Below is a list
 | Bedrock_v2207 | 1.26.60 (beta 21)  |
 | Bedrock_v2225 |      1.26.60       |
 | Bedrock_v2259 |      1.26.70       |
+| Bedrock_v2272 |      1.27.0        |

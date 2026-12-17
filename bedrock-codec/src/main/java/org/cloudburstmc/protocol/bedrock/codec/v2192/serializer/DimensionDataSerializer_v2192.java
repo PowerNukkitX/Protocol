@@ -21,15 +21,20 @@ public class DimensionDataSerializer_v2192 extends DimensionDataSerializer_v2168
 
     @Override
     protected void writeDefinition(ByteBuf buffer, BedrockCodecHelper helper, DimensionDefinition definition) {
-        super.writeDefinition(buffer, helper, definition);
+        helper.writeString(buffer, definition.getName());
+        VarInts.writeInt(buffer, definition.getHeightMinimum());
+        VarInts.writeInt(buffer, definition.getHeightMaximum() - definition.getHeightMinimum());
+        VarInts.writeInt(buffer, definition.getGeneratorType().ordinal());
+        VarInts.writeInt(buffer, definition.getDimensionType().getValue());
+        helper.writeUuid(buffer, definition.getPackId());
         helper.writeString(buffer, definition.getDefaultBiome());
     }
 
     @Override
     protected DimensionDefinition readDefinition(ByteBuf buffer, BedrockCodecHelper helper) {
         final String id = helper.readStringMaxLen(buffer, 256);
-        final int maximumHeight = VarInts.readInt(buffer);
         final int minimumHeight = VarInts.readInt(buffer);
+        final int maximumHeight = minimumHeight + VarInts.readInt(buffer);
         final GeneratorType generatorType = GeneratorType.from(VarInts.readInt(buffer));
         final DimensionType dimensionType = DimensionType.from(VarInts.readInt(buffer));
         final UUID packId = helper.readUuid(buffer);

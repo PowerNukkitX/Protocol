@@ -1,5 +1,5 @@
 [versions]
-checkerframework = "3.37.0"
+checkerframework = "4.5.0"
 netty = "4.2.22.Final"
 jackson = "2.23"
 
